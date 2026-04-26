@@ -19,6 +19,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 - **Navigation inter-pages** : tous les CTA « Simuler mon prêt » et « Créer mon dossier » pointent désormais vers `dossier.html` (URL propre) au lieu de `Cr%C3%A9er%20mon%20dossier.html` (encodage URL du prototype).
 - **Bouton « Quitter » du dossier** : pointe vers `index.html` au lieu de `Martin Landing.html`.
+- **Footer (`sections2.jsx`)** : ajout d'une mention finale en italique « Fait à Paris, avec une cravate. » sous la ligne `zelian.fr`.
 
 ### Stack
 

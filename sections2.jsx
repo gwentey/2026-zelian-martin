@@ -447,6 +447,10 @@ function Footer({ oriasNumber }) {
             <a href="https://zelian.fr" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,.85)', textDecoration: 'underline' }}>zelian.fr</a>
           </span>
         </div>
+
+        <div style={{ textAlign: 'center', marginTop: 16, fontStyle: 'italic', color: 'rgba(255,255,255,.6)', fontSize: 13 }}>
+          Fait à Paris, avec une cravate.
+        </div>
       </div>
     </footer>
   );
