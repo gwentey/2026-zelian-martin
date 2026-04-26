@@ -370,7 +370,7 @@ function FinalCTA() {
       </p>
       <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
         <a href="#hero" className="btn btn-primary btn-lg">Simuler mon prêt<Icon.Arrow /></a>
-        <a href="#" className="btn btn-ghost btn-lg">Créer mon dossier</a>
+        <a href="dossier.html" className="btn btn-ghost btn-lg">Créer mon dossier</a>
       </div>
     </section>
   );
@@ -395,7 +395,7 @@ function Footer({ oriasNumber }) {
             <h5>Produit</h5>
             <ul>
               <li><a href="#hero">Simuler mon prêt</a></li>
-              <li><a href="#">Créer mon dossier</a></li>
+              <li><a href="dossier.html">Créer mon dossier</a></li>
               <li><a href="#economies">Nos frais</a></li>
               <li><a href="#features">Détection DPE</a></li>
             </ul>
@@ -442,9 +442,8 @@ function Footer({ oriasNumber }) {
 
         <div className="footer-bottom">
           <span>© 2026 Martin SAS — Tous droits réservés.</span>
-          <span>Fait à Paris, avec une cravate.</span>
           <span>
-            Fait & designé avec <span style={{ color: '#ff4f8b' }} aria-label="amour">♥</span> par{' '}
+            Designé avec <span style={{ color: '#e0245e' }}>♥</span> par{' '}
             <a href="https://zelian.fr" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,.85)', textDecoration: 'underline' }}>zelian.fr</a>
           </span>
         </div>

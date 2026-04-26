@@ -1161,6 +1161,117 @@ button {
 body.density-compact { --section-y: clamp(48px, 6vw, 80px); }
 body.density-airy { --section-y: clamp(80px, 10vw, 144px); }
 
+/* ============================================
+   MOBILE — landing page (≤ 720px / ≤ 480px)
+   ============================================ */
+
+@media (max-width: 720px) {
+  /* Tighter container padding on phones */
+  .container { padding: 0 18px; }
+  .header-inner { padding: 12px 18px; }
+
+  /* Header — keep brand + CTA only */
+  .header-cta .btn-ghost { display: none; }
+  .header-cta .btn-primary { padding: 10px 18px; font-size: 14px; }
+  .logo { height: 26px; }
+
+  /* Hero typography */
+  .hero { padding: 40px 0 56px; }
+  .hero-title { font-size: 38px; line-height: 1.05; }
+  .hero-sub { font-size: 16px; line-height: 1.55; margin-top: 16px; }
+  .hero-grid { gap: 32px; }
+  .hero-ctas { gap: 10px; margin-top: 24px; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .hero-cta-meta { gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
+  .hero-title em::after { height: 10px; bottom: 4px; }
+
+  /* Eyebrow — smaller on phones */
+  .eyebrow { font-size: 11px; padding: 6px 10px; }
+
+  /* Section vertical rhythm */
+  :root { --section-y: clamp(48px, 9vw, 72px); }
+
+  /* Stats strip — 2 cols already at 720px, just tighten */
+  .stats { padding: 28px 0; }
+  .stat-value { font-size: 28px; }
+  .stat-label { font-size: 12px; }
+
+  /* Manifesto v2 (if present) */
+  .manifesto-h2 { font-size: clamp(32px, 8vw, 44px) !important; }
+  .manifesto-head { margin-bottom: 40px; }
+
+  /* Generic h2 */
+  h2 { font-size: clamp(26px, 7vw, 34px) !important; }
+  h3 { font-size: 19px; }
+
+  /* Steps — 1 col already, tighten padding */
+  .step { padding: 22px 20px; }
+
+  /* Savings comparison */
+  .savings-grid { gap: 28px !important; }
+
+  /* Features */
+  .feature { padding: 26px 22px !important; }
+  .feature h3 { font-size: 21px !important; }
+
+  /* Banks grid */
+  .banks-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px; }
+  .bank-logo { font-size: 13px; padding: 14px 8px; }
+
+  /* Testimonials */
+  .testi { padding: 22px 20px !important; }
+  .testi-quote { font-size: 15px; }
+
+  /* Reassure */
+  .reassure-card { padding: 22px 20px !important; }
+
+  /* FAQ */
+  .faq-q { font-size: 15.5px; padding: 18px 0; }
+  .faq-a { font-size: 14.5px; line-height: 1.55; }
+
+  /* Final CTA */
+  .final-cta p { font-size: 15.5px; }
+
+  /* Footer */
+  .footer { padding: 56px 0 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px 20px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 20px; }
+
+  /* Simulator inside hero */
+  .sim-card { padding: 22px 20px; }
+  .sim-tabs { gap: 4px; }
+  .sim-tab { font-size: 13px; padding: 10px 6px; }
+  .sim-result-amount { font-size: 32px !important; }
+  .sim-slider-row { gap: 8px; }
+  .sim-slider-val { font-size: 14px; min-width: 70px; }
+  .sim-savings-bar-row { font-size: 12.5px; }
+
+  /* Hide decorative floating cards below 720 — they crowd small screens */
+  .float-card { display: none; }
+
+  /* Orias strip wraps cleanly */
+  .orias-strip { flex-wrap: wrap; gap: 10px; font-size: 12px; }
+
+  /* Manifesto editorial v2 row tweaks */
+  .manif-row { padding: 32px 0 !important; gap: 14px !important; }
+  .manif-num-d { font-size: 56px !important; }
+  .manif-title { font-size: clamp(22px, 6vw, 28px) !important; }
+  .manif-body { font-size: 15px; }
+  .manif-row.featured { padding: 32px 16px !important; margin: 0 -16px !important; border-radius: 16px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .header-inner { padding: 11px 16px; }
+  .hero-title { font-size: 32px; }
+  .hero-sub { font-size: 15.5px; }
+  .stat-value { font-size: 24px; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .banks-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .sim-result-amount { font-size: 28px !important; }
+  .sim-tab { font-size: 12px; padding: 9px 4px; }
+}
+
 /* Magenta dominant */
 body.tone-magenta .eyebrow { background: var(--magenta-soft); color: var(--magenta-dark); }
 body.tone-magenta .step-num { background: var(--magenta); }

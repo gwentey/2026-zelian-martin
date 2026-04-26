@@ -15,7 +15,7 @@ function Header() {
         </nav>
         <div className="header-cta">
           <a href="#" className="btn btn-ghost btn-sm">Mon espace</a>
-          <a href="Cr%C3%A9er%20mon%20dossier.html" className="btn btn-primary btn-sm">Simuler mon prêt</a>
+          <a href="dossier.html" className="btn btn-primary btn-sm">Simuler mon prêt</a>
         </div>
       </div>
     </header>
@@ -50,11 +50,11 @@ function Hero({ heroTitle, oriasNumber, tone }) {
             </p>
 
             <div className="hero-ctas">
-              <a href="Cr%C3%A9er%20mon%20dossier.html" className="btn btn-primary btn-lg">
+              <a href="dossier.html" className="btn btn-primary btn-lg">
                 Simuler mon prêt
                 <Icon.Arrow />
               </a>
-              <a href="Cr%C3%A9er%20mon%20dossier.html" className="btn btn-ghost btn-lg">
+              <a href="dossier.html" className="btn btn-ghost btn-lg">
                 Créer mon dossier
               </a>
             </div>

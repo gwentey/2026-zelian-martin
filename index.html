@@ -26,15 +26,16 @@
 <script type="text/babel">
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "tone": "equilibre",
-  "heroTitle": "juste-prix",
+  "heroTitle": "sans-compromis",
   "density": "regular",
-  "oriasNumber": "21 003 478"
+  "oriasNumber": "21 003 478",
+  "scenario": "renov",
+  "showDashboard": true
 }/*EDITMODE-END*/;
 
 function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
 
-  // Apply body classes for tone + density
   React.useEffect(() => {
     const cls = ['martin'];
     if (t.tone === 'magenta') cls.push('tone-magenta');
@@ -76,7 +77,7 @@ function App() {
             { value: 'juste-prix', label: 'Le courtage… au juste prix.' },
             { value: 'humain', label: 'Un courtier humain, des frais repensés.' },
             { value: 'mieux', label: 'Le même courtier, vraiment moins cher.' },
-            { value: 'sans-compromis', label: 'Moins de frais. Pas moins d\u2019expertise.' },
+            { value: 'sans-compromis', label: 'Moins de frais. Pas moins d’expertise.' },
           ]}
           onChange={(v) => setTweak('heroTitle', v)} />
 

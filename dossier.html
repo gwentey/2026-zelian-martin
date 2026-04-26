@@ -35,13 +35,12 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 function App() {
   const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
 
-  const [phase, setPhase] = React.useState('welcome'); // welcome | flow | success
+  const [phase, setPhase] = React.useState('welcome');
   const [state, setState] = React.useState(EMPTY_STATE);
   const [currentStep, setCurrentStep] = React.useState(0);
   const [completed, setCompleted] = React.useState(Array(9).fill(false));
   const [savedAt, setSavedAt] = React.useState(null);
 
-  // Restore from localStorage on mount
   React.useEffect(() => {
     const loaded = loadState();
     if (loaded && loaded.state) {
@@ -49,7 +48,6 @@ function App() {
     }
   }, []);
 
-  // Apply scenario tweak — replaces state when changed
   const lastScenario = React.useRef('empty');
   React.useEffect(() => {
     if (tw.scenario !== lastScenario.current) {
@@ -59,14 +57,12 @@ function App() {
         setCompleted(Array(9).fill(false));
       } else if (SCENARIOS[tw.scenario]) {
         setState(SCENARIOS[tw.scenario]);
-        // Mark all steps with content as completed
         setCompleted([true, true, true, true, true, true, true, false, false]);
         setPhase('flow');
       }
     }
   }, [tw.scenario]);
 
-  // Apply jumpToStep tweak
   React.useEffect(() => {
     if (tw.jumpToStep >= 0 && tw.jumpToStep < 9) {
       setCurrentStep(tw.jumpToStep);
@@ -74,7 +70,6 @@ function App() {
     }
   }, [tw.jumpToStep]);
 
-  // Persist state on every change (debounced)
   React.useEffect(() => {
     if (phase !== 'flow') return;
     const id = setTimeout(() => {
@@ -128,7 +123,6 @@ function App() {
 
   const hasSaved = !!loadState();
 
-  // Welcome screen
   if (phase === 'welcome') {
     return (
       <>
@@ -139,7 +133,6 @@ function App() {
     );
   }
 
-  // Success screen
   if (phase === 'success') {
     return (
       <>
@@ -149,20 +142,17 @@ function App() {
     );
   }
 
-  // Step body
   const StepComponent = [
     StepIdentite, StepCoEmprunteur, StepBien,
     StepFamille, StepProfession, StepFinances,
     StepQuiz, StepDocuments, StepRecap,
   ][currentStep];
 
-  // Continue button enabled — most steps allow continue freely
   const canNext = currentStep < 8;
   const nextLabel = currentStep === 8 ? 'Lancer la négociation' : 'Continuer';
 
   const handleNext = () => {
     if (currentStep === 8) {
-      // Submit
       if (state.engagement.cgu) setPhase('success');
     } else {
       goNext();
