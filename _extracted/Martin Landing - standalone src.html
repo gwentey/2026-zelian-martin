@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Martin — Le courtage immobilier au juste prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="assets/martin-logo.png" />
+<meta name="ext-resource-dependency" content="assets/martin-logo.png" data-resource-id="logo" />
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#FAFAFC">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FAFAFC"/>
+    <g transform="translate(360 320)">
+      <text x="0" y="0" font-family="Nunito, sans-serif" font-weight="900" font-size="180" fill="#D72A6E" letter-spacing="-4">MART</text>
+      <text x="380" y="0" font-family="Nunito, sans-serif" font-weight="900" font-size="180" fill="#D72A6E" letter-spacing="-4">N</text>
+      <path d="M408 -150 L460 -150 L470 -130 L450 -10 L434 0 L418 -10 L398 -130 Z" fill="#4A7FD6"/>
+      <path d="M408 -150 L460 -150 L434 -120 Z" fill="#3469C0"/>
+    </g>
+    <text x="600" y="540" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" fill="#5A6172">Le courtage immobilier au juste prix</text>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="simulator.jsx"></script>
+<script type="text/babel" src="sections1.standalone.jsx"></script>
+<script type="text/babel" src="sections2.standalone.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "tone": "equilibre",
+  "heroTitle": "juste-prix",
+  "density": "regular",
+  "oriasNumber": "21 003 478"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Apply body classes for tone + density
+  React.useEffect(() => {
+    const cls = ['martin'];
+    if (t.tone === 'magenta') cls.push('tone-magenta');
+    if (t.tone === 'bleu') cls.push('tone-bleu');
+    if (t.density === 'compact') cls.push('density-compact');
+    if (t.density === 'airy') cls.push('density-airy');
+    document.body.className = cls.join(' ');
+  }, [t.tone, t.density]);
+
+  return (
+    <>
+      <Header />
+      <Hero heroTitle={t.heroTitle} oriasNumber={t.oriasNumber} tone={t.tone} />
+      <Stats />
+      <Manifesto />
+      <HowItWorks />
+      <Savings />
+      <Features />
+      <Banks />
+      <Testimonials />
+      <Reassure oriasNumber={t.oriasNumber} />
+      <FAQ oriasNumber={t.oriasNumber} />
+      <FinalCTA />
+      <Footer oriasNumber={t.oriasNumber} />
+
+      <TweaksPanel>
+        <TweakSection label="Direction visuelle" />
+        <TweakRadio label="Tonalité" value={t.tone}
+          options={[
+            { value: 'equilibre', label: 'Équilibré' },
+            { value: 'magenta', label: 'Magenta' },
+            { value: 'bleu', label: 'Bleu' },
+          ]}
+          onChange={(v) => setTweak('tone', v)} />
+
+        <TweakSection label="Hero" />
+        <TweakSelect label="Titre principal" value={t.heroTitle}
+          options={[
+            { value: 'juste-prix', label: 'Le courtage… au juste prix.' },
+            { value: 'humain', label: 'Un courtier humain, des frais repensés.' },
+            { value: 'mieux', label: 'Le même courtier, vraiment moins cher.' },
+            { value: 'sans-compromis', label: 'Moins de frais. Pas moins d\u2019expertise.' },
+          ]}
+          onChange={(v) => setTweak('heroTitle', v)} />
+
+        <TweakSection label="Mise en page" />
+        <TweakRadio label="Densité" value={t.density}
+          options={['compact', 'regular', 'airy']}
+          onChange={(v) => setTweak('density', v)} />
+
+        <TweakSection label="Mentions légales" />
+        <TweakText label="N° ORIAS" value={t.oriasNumber}
+          onChange={(v) => setTweak('oriasNumber', v)} />
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
