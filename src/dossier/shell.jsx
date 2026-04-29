@@ -1,5 +1,3 @@
-// dossier-shell.jsx — TopBar, Stepper, Dashboard, Welcome, Footer
-
 function TopBar({ savedAt, onExit }) {
   const [t, setT] = React.useState(Date.now());
   React.useEffect(() => {
@@ -10,14 +8,14 @@ function TopBar({ savedAt, onExit }) {
   return (
     <header className="dossier-topbar">
       <div className="dossier-topbar-inner">
-        <a href="Martin Landing.html" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <img src={window.__resources?.martinLogo || "assets/martin-logo.png"} alt="Martin" className="logo" />
+        <a href="index.html" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img src="assets/martin-logo.png" alt="Martin" className="logo" />
         </a>
         <div className="dossier-save-indicator">
           <span className="dot" />
           {ago != null ? <>Sauvegardé{ago < 60 ? ` il y a ${ago}s` : ` il y a ${Math.round(ago/60)} min`}</> : 'Sauvegarde automatique'}
         </div>
-        <a href="Martin Landing.html" className="dossier-exit">
+        <a href="index.html" className="dossier-exit">
           Quitter
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </a>
@@ -60,7 +58,7 @@ function Dashboard({ state, currentStep }) {
   const mensu = computeMensualiteEstimee(state);
   const taux = computeTauxEndettement(state);
   const docsCount = computeDocsCount(state);
-  const docsTotal = 5;
+  const docsTotal = Math.max(1, computeDocsTotal(state));
 
   // Track previous values to flash
   const [flashKeys, setFlashKeys] = React.useState({});
@@ -80,17 +78,20 @@ function Dashboard({ state, currentStep }) {
   const tauxColor = taux == null ? '' : (taux < 33 ? '' : (taux < 40 ? 'warn' : 'danger'));
   const tauxBarPct = Math.min(100, taux || 0) * (100 / 50);
 
+  // 10 encouragements (un par étape)
   const encouragements = [
-    "Bien commencé. Plus que 8 étapes — on garde le rythme.",
-    "Belle étape. On poursuit.",
-    "Le projet prend forme. Plus que 6.",
-    "On avance bien. Vos charges sont prises en compte.",
-    "Étape clé : on construit la force du dossier.",
-    "Presque la moitié. Continuez sur cette lancée.",
-    "Quelques questions clés. C'est rapide.",
+    "Bien commencé. On garde le rythme.",
+    "Le co-emprunteur, c'est rapide.",
+    "Le projet prend forme.",
+    "Le foyer en deux minutes.",
+    "Étape clé : on cale les revenus.",
+    "Vos charges sont prises en compte.",
+    "On fait le tour de votre patrimoine.",
+    "Quelques questions pour le profil bancaire.",
     "Documents : tout ce qui est prêt, c'est ça de pris.",
     "Dernière ligne droite.",
   ];
+  const totalSteps = STEP_DEFS.length;
 
   return (
     <aside className="dossier-dashboard">
@@ -157,17 +158,18 @@ function Dashboard({ state, currentStep }) {
       </div>
 
       <div className="dash-encouragement">
-        <b>Étape {currentStep + 1} sur 9.</b> {encouragements[currentStep]}
+        <b>Étape {currentStep + 1} sur {totalSteps}.</b> {encouragements[currentStep] || 'On y est presque.'}
       </div>
     </aside>
   );
 }
 
 function MobileProgress({ current }) {
-  const pct = ((current + 1) / STEP_DEFS.length) * 100;
+  const total = STEP_DEFS.length;
+  const pct = ((current + 1) / total) * 100;
   return (
     <div className="dossier-mobile-progress">
-      <div className="dossier-mobile-progress-label">Étape {current + 1}/9</div>
+      <div className="dossier-mobile-progress-label">Étape {current + 1}/{total}</div>
       <div className="dossier-mobile-progress-bar">
         <div className="dossier-mobile-progress-fill" style={{ width: `${pct}%` }} />
       </div>
@@ -194,6 +196,7 @@ function FooterNav({ canBack, canNext, nextLabel = 'Continuer', onBack, onNext }
 }
 
 function Welcome({ onStart, onResume, hasSaved }) {
+  const totalSteps = STEP_DEFS.length;
   return (
     <div className="welcome-shell">
       <div className="welcome-card">
@@ -203,8 +206,8 @@ function Welcome({ onStart, onResume, hasSaved }) {
         </span>
         <h1>Construisons votre dossier <em>ensemble.</em></h1>
         <p>
-          On a découpé le dossier de courtage en 9 étapes courtes — environ
-          25 minutes au total. Vous pouvez vous arrêter à tout moment, on garde tout.
+          On a découpé le dossier de courtage en {totalSteps} étapes courtes — environ
+          25 à 30 minutes au total. Vous pouvez vous arrêter à tout moment, on garde tout.
         </p>
         <div className="welcome-bullets">
           <div className="welcome-bullet">

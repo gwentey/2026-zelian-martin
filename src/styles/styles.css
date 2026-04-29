@@ -8,6 +8,12 @@
   --bleu-dark: #2E5CAA;
   --bleu-soft: #EAF1FB;
 
+  /* Rose — palette d'ambiance dossier (rassurant, doux) */
+  --rose-soft:  #FFF5F8;
+  --rose-tint:  #FFE4EE;
+  --rose-line:  rgba(215,42,110,.12);
+  --rose-glow:  rgba(215,42,110,.22);
+
   --noir: #0F0F14;
   --ardoise: #5A6172;
   --brume: #E8EAF0;
